@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cora Village — Online Store Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">
+    ☀️ <span data-i18n="announcementPrefix">Free shipping across Canada on orders over</span> <strong>$75 CAD</strong> • <span data-i18n="announcementHoliday">Holiday &amp; Winter Gift Boxes are here!</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo" aria-label="Cora Village Home">
+        <!-- Cora-inspired Sun SVG -->
+        <svg class="brand-sun" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="#F06418" stroke-width="3.6" stroke-linecap="round">
+            <line x1="32" y1="4" x2="32" y2="12" />
+            <line x1="32" y1="52" x2="32" y2="60" />
+            <line x1="4" y1="32" x2="12" y2="32" />
+            <line x1="52" y1="32" x2="60" y2="32" />
+            <line x1="12.2" y1="12.2" x2="17.8" y2="17.8" />
+            <line x1="46.2" y1="46.2" x2="51.8" y2="51.8" />
+            <line x1="51.8" y1="12.2" x2="46.2" y2="17.8" />
+            <line x1="17.8" y1="46.2" x2="12.2" y2="51.8" />
+          </g>
+          <circle cx="32" cy="32" r="17" fill="#FFBE00" />
+          <circle cx="26.5" cy="29.5" r="2.2" fill="#2B1D14" />
+          <circle cx="37.5" cy="29.5" r="2.2" fill="#2B1D14" />
+          <path d="M25 35.5C27.2 39 36.8 39 39 35.5" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-wordmark">Cora <span>Village</span></span>
+          <span class="brand-sub" data-i18n="brandSub">Online Store • POC</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#catalog" data-i18n="navShop">Shop All</a>
+        <a href="#holiday-spotlight" data-i18n="navHolidays">Holidays &amp; Gifts</a>
+        <a href="#more-ideas" data-i18n="navIdeas">More Ideas</a>
+        <a href="#why-cora" data-i18n="navAbout">Concept</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="Search mugs, maple, gifts..." aria-label="Search products" />
+        </div>
+
+        <button type="button" id="langToggle" class="lang-toggle" title="Switch language / Changer de langue">FR</button>
+
+        <button type="button" id="openCartBtn" class="cart-btn" aria-label="Open shopping cart">
+          <span>🛒</span>
+          <span data-i18n="cartLabel">Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-pill" data-i18n="heroPill">☀️ Official Store Concept • Cora Breakfast &amp; Lunch</span>
+            <h1 data-i18n-html="heroTitle">Bring the <span class="highlight">Art of Breakfast</span> Home.</h1>
+            <p data-i18n="heroSubtitle">
+              From sunny Cora merchandise and cozy morning apparel to pure Quebec maple syrup trios and curated holiday gift boxes — everything you love about Cora, delivered to your kitchen.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn btn-primary" data-i18n="heroCtaPrimary">Explore Collection</a>
+              <button type="button" class="btn btn-secondary" id="heroHolidayBtn" data-i18n="heroCtaSecondary">🎄 Holiday Gift Boxes</button>
+            </div>
+            <div class="hero-trust">
+              <span>🍁 <span data-i18n="trustMaple">100% Pure Canadian Maple</span></span>
+              <span>☀️ <span data-i18n="trustMerch">Official Branded Merch</span></span>
+              <span>🎁 <span data-i18n="trustGift">Ready-to-Gift Packaging</span></span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img src="images/hero-breakfast.jpg" alt="Sunlit breakfast table with pancakes, berries, maple syrup, and sunny yellow Cora mug" />
+            <div class="hero-floating-tag">
+              <span class="dot"></span>
+              <div>
+                <strong data-i18n="heroTagTitle">13 Curated Launch Items</strong>
+                <small data-i18n="heroTagSub">Merch • Kitchen • Maple • Holidays</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="catalogKicker">Cora Village Collection</div>
+            <h2 class="section-title" data-i18n="catalogTitle">Morning Essentials &amp; Curated Gifts</h2>
+          </div>
+          <p id="resultsCount" style="color: var(--ink-secondary); font-size: 0.9rem; font-weight: 600;"></p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Product categories">
+            <button type="button" class="cat-pill active" data-category="all" data-i18n="catAll">All Items</button>
+            <button type="button" class="cat-pill" data-category="merch" data-i18n="catMerch">Merch &amp; Apparel</button>
+            <button type="button" class="cat-pill" data-category="kitchen" data-i18n="catKitchen">Kitchen &amp; Serving</button>
+            <button type="button" class="cat-pill" data-category="gourmet" data-i18n="catGourmet">Maple &amp; Gift Boxes</button>
+            <button type="button" class="cat-pill" data-category="seasonal" data-i18n="catSeasonal">Holidays &amp; Seasonal</button>
+            <button type="button" class="cat-pill" data-category="giftcards" data-i18n="catGiftcards">Gift Cards</button>
+          </div>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sort products">
+            <option value="featured" data-i18n="sortFeatured">Sort: Featured</option>
+            <option value="price-asc" data-i18n="sortPriceAsc">Price: Low to High</option>
+            <option value="price-desc" data-i18n="sortPriceDesc">Price: High to Low</option>
+          </select>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Holiday & Seasonal Spotlight -->
+    <section class="section" id="holiday-spotlight">
+      <div class="container">
+        <div class="spotlight-banner">
+          <div>
+            <span class="spotlight-tag" data-i18n="spotlightTag">❄️ Holidays &amp; Seasonal Gifting</span>
+            <h2 data-i18n="spotlightTitle">Cozy Winter Mornings, Wrapped &amp; Ready to Gift</h2>
+            <p data-i18n="spotlightDesc">
+              Pair our limited-edition Winter Breakfast Gift Box by Foodiepages with Escuminac's single-estate Quebec maple syrup trio. Ideal for holiday family gifting and corporate thank-yous.
+            </p>
+            <button type="button" class="btn btn-primary" id="spotlightShopBtn" data-i18n="spotlightCta">Shop Gift Boxes</button>
+          </div>
+
+          <div class="spotlight-visual">
+            <div class="spotlight-mini" data-quick-id="winter-holiday-box">
+              <img src="images/winter-holiday-box.svg" alt="Winter Breakfast Gift Box by Foodiepages" />
+              <strong>Winter Breakfast Gift Box</strong>
+              <span>$79.95 CAD</span>
+            </div>
+            <div class="spotlight-mini" data-quick-id="escuminac-trio">
+              <img src="images/escuminac-trio.jpg" alt="Escuminac Classic Maple Syrup Trio Gift Box" />
+              <strong>Escuminac Maple Trio</strong>
+              <span>$54.95 CAD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- More Product Ideas for the Proposal -->
+    <section class="section" id="more-ideas">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="ideasKicker">Phase 2 Expansion Ideas</div>
+            <h2 class="section-title" data-i18n="ideasTitle">More Product Ideas for Cora Village</h2>
+          </div>
+        </div>
+
+        <div class="ideas-grid">
+          <div class="idea-card">
+            <span class="idea-icon">🥞</span>
+            <h3 data-i18n="idea1Title">Signature Crepe &amp; Waffle Mix</h3>
+            <p data-i18n="idea1Desc">Bring Cora's famous golden crepes home with a branded 750g gourmet dry mix pouch.</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-icon">☕</span>
+            <h3 data-i18n="idea2Title">Sunny Morning Coffee Roast</h3>
+            <p data-i18n="idea2Desc">Whole bean or ground medium-roast coffee developed with a local Quebec roaster, ideal as a bundle with our mugs.</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-icon">🍓</span>
+            <h3 data-i18n="idea3Title">Fruit Compote &amp; Jam Trio</h3>
+            <p data-i18n="idea3Desc">Small-batch strawberry, wild blueberry, and raspberry spreads celebrating Cora's fruit-forward identity.</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-icon">👨‍🍳</span>
+            <h3 data-i18n="idea4Title">Kids "Mini-Chef" Apron Kit</h3>
+            <p data-i18n="idea4Desc">Matching child-sized sunny apron and mini whisk — a natural fit for Cora's family audience.</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-icon">🍯</span>
+            <h3 data-i18n="idea5Title">Ceramic Maple Syrup Pitcher</h3>
+            <p data-i18n="idea5Desc">Matching drip-free ceramic pourer in Cora Yellow to pair with the JS Gourmet board &amp; pancake set.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proposal Value Pillars -->
+    <section class="section" id="why-cora">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="whyKicker">Why Launch Cora Village?</div>
+            <h2 class="section-title" data-i18n="whyTitle">Built to Extend the Cora Brand</h2>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-icon">☀️</span>
+            <h3 data-i18n="pillar1Title">Beyond the Restaurant Table</h3>
+            <p data-i18n="pillar1Desc">Turns loyal weekend breakfast guests into everyday brand ambassadors with wearable, giftable Cora essentials.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-icon">🍁</span>
+            <h3 data-i18n="pillar2Title">Curated Canadian Partners</h3>
+            <p data-i18n="pillar2Desc">Combines high-margin Cora merch with trusted gourmet brands like Escuminac, JS Gourmet, and Foodiepages.</p>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-icon">🎁</span>
+            <h3 data-i18n="pillar3Title">Year-Round &amp; Seasonal Revenue</h3>
+            <p data-i18n="pillar3Desc">Captures Mother's Day, Father's Day, Holiday, and corporate gifting peaks alongside digital Gift Cards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <svg class="brand-sun" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="32" cy="32" r="17" fill="#FFBE00" />
+              <circle cx="26.5" cy="29.5" r="2.2" fill="#2B1D14" />
+              <circle cx="37.5" cy="29.5" r="2.2" fill="#2B1D14" />
+              <path d="M25 35.5C27.2 39 36.8 39 39 35.5" stroke="#2B1D14" stroke-width="2.6" stroke-linecap="round" />
+            </svg>
+            <div class="brand-text">
+              <span class="brand-wordmark" style="color: #fff;">Cora <span>Village</span></span>
+              <span class="brand-sub" style="color: #C9BBAE;">Online Store Concept</span>
+            </div>
+          </div>
+          <p data-i18n="footerTagline">Sunny mornings, Canadian maple, and thoughtful breakfast gifts — inspired by Chez Cora.</p>
+        </div>
+
+        <div>
+          <h4 data-i18n="footerShop">Shop</h4>
+          <ul class="footer-links">
+            <li><a href="#catalog" data-filter-link="merch" data-i18n="catMerch">Merch &amp; Apparel</a></li>
+            <li><a href="#catalog" data-filter-link="kitchen" data-i18n="catKitchen">Kitchen &amp; Serving</a></li>
+            <li><a href="#catalog" data-filter-link="gourmet" data-i18n="catGourmet">Maple &amp; Gift Boxes</a></li>
+            <li><a href="#catalog" data-filter-link="seasonal" data-i18n="catSeasonal">Holidays &amp; Seasonal</a></li>
+            <li><a href="#catalog" data-filter-link="giftcards" data-i18n="catGiftcards">Gift Cards</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footerInfo">Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="#why-cora" data-i18n="footerShipping">Shipping Across Canada</a></li>
+            <li><a href="#holiday-spotlight" data-i18n="footerCorporate">Corporate &amp; Holiday Gifting</a></li>
+            <li><a href="https://www.chezcora.com/en/" target="_blank" rel="noopener noreferrer">chezcora.com ↗</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footerNewsTitle">Sunny Morning Club</h4>
+          <p style="font-size: 0.86rem; color: #C9BBAE;" data-i18n="footerNewsDesc">Get early access to seasonal gift boxes and new Cora Village drops.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="you@example.com" required />
+            <button type="submit" data-i18n="footerNewsBtn">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Cora Village Online Store — Interactive Proof of Concept</span>
+        <span>Prices shown in CAD • Demo checkout enabled</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modalBody"></div>
+  </div>
+
+  <!-- Slide-out Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h2 data-i18n="cartDrawerTitle">Your Basket</h2>
+      <button type="button" class="close-icon-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="shipping-meter">
+      <div id="shippingMessage"></div>
+      <div class="shipping-bar-track">
+        <div class="shipping-bar-fill" id="shippingBarFill"></div>
+      </div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-row">
+        <span data-i18n="subtotalLabel">Subtotal</span>
+        <strong id="cartSubtotal">$0.00 CAD</strong>
+      </div>
+      <div class="cart-row">
+        <span data-i18n="shippingLabel">Shipping</span>
+        <span id="cartShipping">$9.95 CAD</span>
+      </div>
+      <div class="cart-row total">
+        <span data-i18n="totalLabel">Estimated Total</span>
+        <span id="cartTotal">$0.00 CAD</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="checkoutBtn" style="width: 100%;" data-i18n="checkoutBtn">
+        Proceed to Demo Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
